@@ -153,7 +153,7 @@ void main() {
 			if (gl_Color.a < 0.99 || entityId == 20000) doTaaJitter(gl_Position.xy);
 		#endif
 	#endif
-	gl_Position.z += 0.0001;
+	gl_Position.z -= 0.0001;
 	
 	
 	doVshLighting(lmcoord, glcolor.rgb, viewPos, normal, gl_Normal);

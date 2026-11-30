@@ -51,8 +51,8 @@ const float shadowIntervalSize    = 2.0;
 // settings basics
 
 //#include "/setting_fantasy_style.glsl"
-//#include "/setting_realistic_style.glsl"
-#include "/setting_vanilla_style.glsl"
+#include "/setting_realistic_style.glsl"
+//#include "/setting_vanilla_style.glsl"
 
 
 
@@ -153,14 +153,14 @@ const float shadowIntervalSize    = 2.0;
 #if BSL_MODE == 1
 	#undef BLOOM_STYLE
 	#undef BLOOM_SIZE
-	#undef BLOOM_AMOUNT
+	#undef BLOOM_OVERWORLD_AMOUNT
 	#undef BLOOM_NETHER_AMOUNT
 	#undef BLOOM_END_AMOUNT
 	#undef VIBRANCE
 	#undef SATURATION
 	#define BLOOM_STYLE 2
 	#define BLOOM_SIZE 2.0
-	#define BLOOM_AMOUNT 2.2
+	#define BLOOM_OVERWORLD_AMOUNT 2.2
 	#define BLOOM_NETHER_AMOUNT 2.2
 	#define BLOOM_END_AMOUNT 2.2
 	#define BLOOM_LOW_CUTOFF 0.0

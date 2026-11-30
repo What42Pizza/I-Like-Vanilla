@@ -847,8 +847,8 @@ option.BLOOM_LEVELS.comment=How many layers of bloom to calculate. If you increa
 
 option.BLOOM_SIZE=Bloom Size
 
-option.BLOOM_AMOUNT=Bloom Amount
-option.BLOOM_AMOUNT.comment=The amount of bloom when in the overworld
+option.BLOOM_OVERWORLD_AMOUNT=Bloom Amount
+option.BLOOM_OVERWORLD_AMOUNT.comment=The amount of bloom when in the overworld
 
 option.BLOOM_NETHER_AMOUNT=Bloom Nether Amount
 option.BLOOM_NETHER_AMOUNT.comment=The amount of bloom when in the nether
@@ -1166,6 +1166,8 @@ option.AUTO_EXPOSURE_ENABLED=Auto Exposure Enabled
 option.AUTO_EXPOSURE_ENABLED.comment=Changes brightness based on blocklight and skylight
 value.AUTO_EXPOSURE_ENABLED.0=Off
 value.AUTO_EXPOSURE_ENABLED.1=On
+
+option.AUTO_EXPOSURE_STRENGTH=Auto Exposure Strength
 
 option.VIBRANCE=Vibrance
 option.VIBRANCE.comment=Vibrance applied to the final image. This saturates the less saturated colors more than the already saturated colors

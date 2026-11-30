@@ -70,7 +70,7 @@ void main() {
 		#endif
 		bloomAddition = sqrt(bloomAddition);
 		#ifdef OVERWORLD
-			const float bloomAmount = BLOOM_AMOUNT * 0.7;
+			const float bloomAmount = BLOOM_OVERWORLD_AMOUNT * 0.7;
 		#endif
 		#ifdef NETHER
 			const float bloomAmount = BLOOM_NETHER_AMOUNT * 0.7;
@@ -89,6 +89,24 @@ void main() {
 			color += bloomAddition * bloomAmount;
 			//color = bloomAddition * 1.5;
 		#endif
+	#endif
+	
+	
+	
+	// ======== Low Light Noise ======== //
+	
+	float lowLightStrength = eyeBrightnessSmooth.y / 240.0 * mix(0.6, 1.0, ambientMoonPercent);
+	float invLum = 1.0 - getLum(color);
+	lowLightStrength *= invLum;
+	lowLightStrength *= invLum;
+	#if LOW_LIGHT_DESATURATION > 0
+		color = mix(color, vec3(getLum(color)), lowLightStrength * (LOW_LIGHT_DESATURATION / 100.0));
+	#endif
+	#if LOW_LIGHT_CONTRAST < 0
+		color = mix(color, vec3(0.02, 0.018, 0.015), lowLightStrength * (LOW_LIGHT_CONTRAST / -100.0));
+	#endif
+	#if LOW_LIGHT_STATIC_STRENGTH > 0
+		color += texelFetch(noisetex, (ivec2(vec2(texelcoord) / viewHeight * 540.0) + int(frameTimeCounter * 24.0) * ivec2(51, 71)) & 127, 0).b * lowLightStrength * (LOW_LIGHT_STATIC_STRENGTH / 100.0 / 50.0);
 	#endif
 	
 	
@@ -161,27 +179,19 @@ void main() {
 	
 	
 	
+	//if (texcoord.y < 0.1) {
+	//	if (texcoord.x < 0.5) {
+	//		color = vec3(0.5);
+	//	} else {
+	//		color = vec3(autoExposureMult * 0.5);
+	//	}
+	//}
+	
+	
+	
 	#if AUTO_EXPOSURE_ENABLED == 1
 		if (gl_FragCoord.x + gl_FragCoord.y < 1.1) depth = autoExposureBrightness;
 	#endif
-	
-	
-	
-	float lowLightStrength = eyeBrightnessSmooth.y / 240.0 * mix(0.6, 1.0, ambientMoonPercent);
-	float invLum = 1.0 - getLum(color);
-	lowLightStrength *= invLum;
-	lowLightStrength *= invLum;
-	#if LOW_LIGHT_DESATURATION > 0
-		color = mix(color, vec3(getLum(color)), lowLightStrength * (LOW_LIGHT_DESATURATION / 100.0));
-	#endif
-	#if LOW_LIGHT_CONTRAST < 0
-		color = mix(color, vec3(0.02, 0.018, 0.015), lowLightStrength * (LOW_LIGHT_CONTRAST / -100.0));
-	#endif
-	#if LOW_LIGHT_STATIC_STRENGTH > 0
-		color += texelFetch(noisetex, (ivec2(vec2(texelcoord) / viewHeight * 540.0) + int(frameTimeCounter * 24.0) * ivec2(51, 71)) & 127, 0).b * lowLightStrength * (LOW_LIGHT_STATIC_STRENGTH / 100.0 / 50.0);
-	#endif
-	
-	
 	
 	color += (fract(52.9829189 * fract(0.06711056 * gl_FragCoord.x + 0.00583715 * gl_FragCoord.y + 0.0003181 * frameCounter)) - 0.5) / 255.0;
 	
@@ -208,7 +218,7 @@ void main() {
 		float screenBrightness = getLum(screenAverage);
 		float prevBrightness = texelFetch(PREV_DEPTH_TEXTURE, ivec2(0), 0).r;
 		autoExposureBrightness = mix(prevBrightness, screenBrightness, 1.0 - pow(1.0 - 0.6, frameTime));
-		autoExposureMult = 1.0 / mix(1.0, autoExposureBrightness, 0.5);
+		autoExposureMult = 0.75 / mix(1.0, autoExposureBrightness, AUTO_EXPOSURE_STRENGTH);
 	#endif
 	
 	
