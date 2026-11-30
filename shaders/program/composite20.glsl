@@ -97,8 +97,7 @@ void main() {
 	
 	float lowLightStrength = eyeBrightnessSmooth.y / 240.0 * mix(0.6, 1.0, ambientMoonPercent);
 	float invLum = 1.0 - getLum(color);
-	lowLightStrength *= invLum;
-	lowLightStrength *= invLum;
+	lowLightStrength *= invLum * invLum;
 	#if LOW_LIGHT_DESATURATION > 0
 		color = mix(color, vec3(getLum(color)), lowLightStrength * (LOW_LIGHT_DESATURATION / 100.0));
 	#endif
@@ -106,7 +105,7 @@ void main() {
 		color = mix(color, vec3(0.02, 0.018, 0.015), lowLightStrength * (LOW_LIGHT_CONTRAST / -100.0));
 	#endif
 	#if LOW_LIGHT_STATIC_STRENGTH > 0
-		color += texelFetch(noisetex, (ivec2(vec2(texelcoord) / viewHeight * 540.0) + int(frameTimeCounter * 24.0) * ivec2(51, 71)) & 127, 0).b * lowLightStrength * (LOW_LIGHT_STATIC_STRENGTH / 100.0 / 50.0);
+		color += texelFetch(noisetex, (ivec2(vec2(texelcoord) / viewHeight * 540.0) + int(frameTimeCounter * 24.0) * ivec2(51, 71)) & 127, 0).b * lowLightStrength * (LOW_LIGHT_STATIC_STRENGTH / 100.0 / 200.0);
 	#endif
 	
 	

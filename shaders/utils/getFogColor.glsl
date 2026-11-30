@@ -78,7 +78,18 @@ vec3 getFogColor(vec3 viewPos) {
 		#elif CUSTOM_OVERWORLD_SKYBOX == 1
 			sunDot *= sunDot;
 		#endif
-		float upDotForSS = 1.0 - (1.0 - upDot) * (1.0 - upDot);
+		
+		float upDotForSS = 1.0 - upDot;
+		#if SUNRISE_SUNSET_FADE_STRENGTH > 0
+			upDotForSS *= upDotForSS;
+		#endif
+		#if SUNRISE_SUNSET_FADE_STRENGTH > 1
+			upDotForSS *= upDotForSS;
+		#endif
+		#if SUNRISE_SUNSET_FADE_STRENGTH > 2
+			upDotForSS *= upDotForSS;
+		#endif
+		upDotForSS = 1.0 - upDotForSS;
 		sunDot *= percentThrough(upDotForSS * (1.0 - SUNRISE_SUNSET_TOP_HEIGHT * 0.5), 1.0, SUNRISE_SUNSET_BOTTOM_HEIGHT);
 		sunDot *= skySunriseSunsetPercent;
 		sunDot *= 1.0 - 0.5 * inPaleGarden;

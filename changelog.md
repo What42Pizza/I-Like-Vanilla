@@ -3,12 +3,10 @@
   - Added new profile "Medium +", which is the new default profile
   - Removed 'Style' setting
     - Instead, there will be three separate versions of the shader distributed (similar to before with the OptiFine versions)
-  - Changed sunrays and volumetric clouds to render at half resolution
-  - Increased sunrays and volumetric clouds quality (sunrays: 6 -> 8, clouds: 8 -> 12)
-  - Added settings 'Use Vanilla Fog Color', 'Use Vanilla Fog Density', and 'Use Vanilla Sky Color'
-  - Added settings 'Cloud Sky Horizon Fade' and 'Horizon Fade Distance Mult'
+  - Changed sunrays and volumetric clouds to render at half resolution (and increased default quality settings)
   - Improved nether clouds
-  - Other minor tweaks
+  - Removed unused settings and added many other misc settings
+  - Many other minor tweaks
   - Passed 4 million downloads!
   - This shader is now considered mostly complete
 

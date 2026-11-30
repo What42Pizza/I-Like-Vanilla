@@ -839,12 +839,6 @@ option.BLOOM_STYLE.comment=Changes the bloom calculations to be either realistic
 value.BLOOM_STYLE.1=Stylized
 value.BLOOM_STYLE.2=Realistic
 
-option.BLOOM_QUALITY=Bloom Quality
-option.BLOOM_QUALITY.comment=Controls the number of samples for bloom level
-
-option.BLOOM_LEVELS=Bloom Levels
-option.BLOOM_LEVELS.comment=How many layers of bloom to calculate. If you increase this then you might want to decrease Bloom Size and increase Bloom Amount (and vice versa)
-
 option.BLOOM_SIZE=Bloom Size
 
 option.BLOOM_OVERWORLD_AMOUNT=Bloom Amount
@@ -1896,10 +1890,13 @@ option.SKY_HORIZON_SUNSET_BLUE=Horizon Sunset Blue
 option.SKY_HORIZON_SUNSET_BRIGHTNESS=Horizon Sunset Brightness
 
 option.SUNRISE_SUNSET_TOP_HEIGHT=Sunrise/Sunset Top Height
-option.SUNRISE_SUNSET_TOP_HEIGHT.comment=Controls the top height of the sunrise/sunset sky glow
+option.SUNRISE_SUNSET_TOP_HEIGHT.comment=Affects the top height of the sunrise/sunset sky glow
 
 option.SUNRISE_SUNSET_BOTTOM_HEIGHT=Sunrise/Sunset Bottom Height
-option.SUNRISE_SUNSET_BOTTOM_HEIGHT.comment=Controls the bottom height of the sunrise/sunset sky glow
+option.SUNRISE_SUNSET_BOTTOM_HEIGHT.comment=Affects the bottom height of the sunrise/sunset sky glow
+
+option.SUNRISE_SUNSET_FADE_STRENGTH=Sunrise/Sunset Fade Strength
+option.SUNRISE_SUNSET_FADE_STRENGTH.comment=How quickly the sky fades upwards from the sunset/sunrise color
 
 
 

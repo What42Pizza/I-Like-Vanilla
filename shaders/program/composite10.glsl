@@ -52,7 +52,7 @@ void main() {
 		mult_2 *= mult_2;
 		float bloomMult = max(mult_1, mult_2);
 	#elif BLOOM_STYLE == 2
-		float bloomMult = getLum(bloomColor);
+		float bloomMult = getLum(bloomColor * vec3(1.25, 1.0, 0.5));
 	#endif
 	
 	
