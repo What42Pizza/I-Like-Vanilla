@@ -70,13 +70,13 @@ void main() {
 		#endif
 		bloomAddition = sqrt(bloomAddition);
 		#ifdef OVERWORLD
-			const float bloomAmount = BLOOM_OVERWORLD_AMOUNT * 0.7;
+			const float bloomAmount = BLOOM_OVERWORLD_AMOUNT * 0.5;
 		#endif
 		#ifdef NETHER
-			const float bloomAmount = BLOOM_NETHER_AMOUNT * 0.7;
+			const float bloomAmount = BLOOM_NETHER_AMOUNT * 0.5;
 		#endif
 		#ifdef END
-			const float bloomAmount = BLOOM_END_AMOUNT * 0.7;
+			const float bloomAmount = BLOOM_END_AMOUNT * 0.5;
 		#endif
 		#if HORROR_MODE == 1
 			color = bloomAddition * 0.8;

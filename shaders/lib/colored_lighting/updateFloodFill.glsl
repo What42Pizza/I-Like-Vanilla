@@ -42,5 +42,5 @@ void updateFloodFill() {
 	newLight *= translucency;
 	newLight = max(newLight, emission);
 	
-	imageStore(OUTPUT_IMAGE, voxelPos, vec4(newLight, 1));
+	imageStore(OUTPUT_IMAGE, voxelPos, vec4(newLight, float(voxelId != 1)));
 }

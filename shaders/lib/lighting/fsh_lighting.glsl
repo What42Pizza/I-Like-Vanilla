@@ -321,7 +321,8 @@ void doFshLighting(inout vec3 color, out float inSunlightAmount, float blockBrig
 		vec3 voxelPos = getVoxelPos(playerPos, mat3(gbufferModelViewInverse) * (normal * (0.45 + dither * 0.1)), outsideRange);
 		if (!outsideRange) {
 			
-			vec3 coloredBlockLight = texture(lightFloodfill1Sampler, vec3(voxelPos) / coloredLightingSize, 0).rgb;
+			vec4 coloredBlockLightRaw = texture(lightFloodfill1Sampler, vec3(voxelPos) / coloredLightingSize, 0);
+			vec3 coloredBlockLight = coloredBlockLightRaw.rgb / coloredBlockLightRaw.w;
 			#if HANDHELD_LIGHT_ENABLED == 1
 				coloredBlockLight = max(coloredBlockLight, getHandheldColoredLighting(viewPos));
 			#endif
