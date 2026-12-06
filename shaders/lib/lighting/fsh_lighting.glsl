@@ -323,12 +323,14 @@ void doFshLighting(inout vec3 color, out float inSunlightAmount, float blockBrig
 			
 			vec4 coloredBlockLightRaw = texture(lightFloodfill1Sampler, vec3(voxelPos) / coloredLightingSize, 0);
 			vec3 coloredBlockLight = coloredBlockLightRaw.rgb / coloredBlockLightRaw.w;
+			coloredBlockLight *= (getLum(blockLight) + 0.0001) / (getLum(coloredBlockLight) + 0.0001);
 			#if HANDHELD_LIGHT_ENABLED == 1
-				coloredBlockLight = max(coloredBlockLight, getHandheldColoredLighting(viewPos));
+				vec3 handheldColoredBlockLight = getHandheldColoredLighting(viewPos);
+				handheldColoredBlockLight *= (getLum(blockLight) + 0.0001) / (getLum(handheldColoredBlockLight) + 0.0001);
+				coloredBlockLight = max(coloredBlockLight, handheldColoredBlockLight);
 			#endif
 			coloredBlockLight = mix(vec3(getLum(coloredBlockLight)), coloredBlockLight, COLORED_LIGHTING_SATURATION);
 			coloredBlockLight *= mix(BLOCK_COLOR_DARK, BLOCK_COLOR_BRIGHT, blockBrightness * blockBrightness);
-			coloredBlockLight *= (getLum(blockLight) + 0.0001) / (getLum(coloredBlockLight) + 0.0001);
 			
 			vec3 fadeOutPos = voxelPos / (coloredLightingSize * 1.01);
 			fadeOutPos = abs(fadeOutPos * 2.0 - 1.0);

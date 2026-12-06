@@ -28,8 +28,11 @@ in_out vec2 texcoord;
 void main() {
 	vec3 color = texelFetch(MAIN_TEXTURE, texelcoord, 0).rgb * 2.0;
 	
+	#if VOL_SUNRAYS_ENABLED == 1 || defined VOL_CLOUDS_ENABLED || NETHER_CLOUDS_ENABLED == 1 || END_CLOUDS_ENABLED == 1
+		float depth = texelFetch(DEPTH_BUFFER_ALL, texelcoord, 0).r;
+	#endif
 	#if VOL_SUNRAYS_ENABLED == 1 || defined VOL_CLOUDS_ENABLED
-		vec3 screenPos = vec3(texcoord, texelFetch(DEPTH_BUFFER_ALL, texelcoord, 0).r);
+		vec3 screenPos = vec3(texcoord, depth);
 		vec3 viewPos = screenToView(screenPos);
 		#ifdef DISTANT_HORIZONS
 			vec3 screenPosDh = vec3(texcoord, texelFetch(DH_DEPTH_BUFFER_ALL, texelcoord, 0).r);
@@ -85,6 +88,7 @@ void main() {
 	
 	#if defined VOL_CLOUDS_ENABLED || NETHER_CLOUDS_ENABLED == 1 || END_CLOUDS_ENABLED == 1
 		vec2 cloudsData = texture2D(NOISY_RENDERS_TEXTURE, texcoord, 0).zw;
+		if (depthIsHand(depth)) cloudsData.x = 1.0;
 	#endif
 	
 	#ifdef VOL_CLOUDS_ENABLED
