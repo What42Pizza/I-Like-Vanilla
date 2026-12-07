@@ -69,8 +69,6 @@ void main() {
 		ambientLight = END_AMBIENT_COLOR;
 	#endif
 	
-	ambientLight *= 0.9 + 0.2 * screenBrightness;
-	
 	#if BSL_MODE == 1
 		ambientLight *= 0.5;
 	#endif

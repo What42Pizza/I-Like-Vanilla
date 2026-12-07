@@ -26,6 +26,7 @@
 		cloudSample += valueNoise((pos + frameTimeCounter * 0.125 * 0.03125) * 0.25) * 0.25;
 		cloudSample /= 1.0 + 0.5 + 0.25;
 		cloudSample *= cloudSample;
+		cloudSample *= cloudSample;
 		cloudSample = (cloudSample - (1.0 - END_CLOUDS_COVERAGE)) / END_CLOUDS_COVERAGE;
 		return clamp(cloudSample, 0.0, 1.0);
 	}

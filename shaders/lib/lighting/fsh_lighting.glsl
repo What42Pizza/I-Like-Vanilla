@@ -316,19 +316,18 @@ void doFshLighting(inout vec3 color, out float inSunlightAmount, float blockBrig
 	
 	#if COLORED_LIGHTING_ENABLED == 1
 		vec3 playerPos = transform(gbufferModelViewInverse, viewPos);
-		playerPos *= float(!depthIsHand(depth)); // if shading hand, use player pos (playerPos=0) instead of actual hand pos
+		playerPos *= float(!depthIsHand(depth)); // if shading hand, use camera's world pos instead of actual hand's pos
 		bool outsideRange;
 		vec3 voxelPos = getVoxelPos(playerPos, mat3(gbufferModelViewInverse) * (normal * (0.45 + dither * 0.1)), outsideRange);
 		if (!outsideRange) {
 			
 			vec4 coloredBlockLightRaw = texture(lightFloodfill1Sampler, vec3(voxelPos) / coloredLightingSize, 0);
 			vec3 coloredBlockLight = coloredBlockLightRaw.rgb / coloredBlockLightRaw.w;
-			coloredBlockLight *= (getLum(blockLight) + 0.0001) / (getLum(coloredBlockLight) + 0.0001);
 			#if HANDHELD_LIGHT_ENABLED == 1
-				vec3 handheldColoredBlockLight = getHandheldColoredLighting(viewPos);
-				handheldColoredBlockLight *= (getLum(blockLight) + 0.0001) / (getLum(handheldColoredBlockLight) + 0.0001);
-				coloredBlockLight = max(coloredBlockLight, handheldColoredBlockLight);
+				vec4 coloredHandheldLightData = getHandheldColoredLighting(viewPos, normal);
+				coloredBlockLight = max(coloredBlockLight, coloredHandheldLightData.rgb * coloredHandheldLightData.a);
 			#endif
+			coloredBlockLight *= (getLum(blockLight) + 0.0001) / (getLum(coloredBlockLight) + 0.0001);
 			coloredBlockLight = mix(vec3(getLum(coloredBlockLight)), coloredBlockLight, COLORED_LIGHTING_SATURATION);
 			coloredBlockLight *= mix(BLOCK_COLOR_DARK, BLOCK_COLOR_BRIGHT, blockBrightness * blockBrightness);
 			
