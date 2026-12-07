@@ -106,7 +106,7 @@ if (voxelId < 19u) {
 								if (voxelId < 24u) {
 									SET_EMISSION(vec3(0.1));
 								} else {
-									SET_EMISSION(vec3(0.55, 1.0, 0.45));
+									SET_EMISSION(vec3(0.55, 1.0, 0.5));
 								}
 							} else {
 								if (voxelId < 26u) {

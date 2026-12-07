@@ -961,6 +961,6 @@ weight: 10
 reflectiveness: 0.5
 specularness: 0.5
 
-block %c:fences, %doors, %trapdoors, dirt_path, bell, ladder, iron_bars, %c:bars, redstone_wire, %wooden_buttons, %stone_buttons, lever, %stairs, %slabs, moss_carpet, pale_moss_carpet, %wool_carpets:
+block %c:fences, %doors, %trapdoors, dirt_path, bell, ladder, iron_bars, %c:bars, redstone_wire, %wooden_buttons, %stone_buttons, lever, %stairs, %slabs, moss_carpet, pale_moss_carpet, %wool_carpets, %wooden_shelves:
 weight: 5
 voxelize: empty
