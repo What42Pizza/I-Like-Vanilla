@@ -372,4 +372,7 @@ void doFshLighting(inout vec3 color, out float inSunlightAmount, float blockBrig
 	#endif
 	color *= lighting;
 	
+	#if ADDITIONAL_BANDING_REMOVAL == 1
+		color = (color + 0.01 * dither) / 1.01;
+	#endif
 }

@@ -2,7 +2,7 @@
 
 #if END_CLOUDS_TYPE == 1
 	float sampleEndCloud(vec3 pos) {
-		pos.y -= 192.0; // this is for the abs(pos.y) below
+		pos.y -= 128.0; // this is for the abs(pos.y) below
 		pos /= END_CLOUDS_SCALE;
 		float cloudSample = 0.0;
 		cloudSample += valueNoise(vec3(pos.xz, frameTimeCounter * 0.125 * 0.125 ) * 0.25) * 1.0;

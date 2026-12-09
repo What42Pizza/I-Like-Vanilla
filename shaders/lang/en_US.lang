@@ -2395,3 +2395,8 @@ option.HIDE_TRANSPARENT_HAND=Hide Transparent Hand
 option.HIDE_TRANSPARENT_HAND.comment=Disables part of the hand rendering, can be useful is niche situations
 value.HIDE_TRANSPARENT_HAND.0=Off
 value.HIDE_TRANSPARENT_HAND.1=On
+
+option.ADDITIONAL_BANDING_REMOVAL=Additional Banding Removal
+option.ADDITIONAL_BANDING_REMOVAL.comment=Adds extra processing which removes color banding, which is otherwise noticeable on dark surfaces and with blocklight fade-offs
+value.ADDITIONAL_BANDING_REMOVAL.0=Off
+value.ADDITIONAL_BANDING_REMOVAL.1=On

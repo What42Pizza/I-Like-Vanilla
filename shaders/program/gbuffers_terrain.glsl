@@ -218,6 +218,10 @@ void main() {
 	//	color.rgb = glcolor;
 	//}
 	
+	#if ADDITIONAL_BANDING_REMOVAL == 1
+		lmcoord = (lmcoord + 0.01 * bayer64(gl_FragCoord.xy)) / 1.01;
+	#endif
+	
 	
 	/* DRAWBUFFERS:02 */
 	#if DO_COLOR_CODED_GBUFFERS == 1

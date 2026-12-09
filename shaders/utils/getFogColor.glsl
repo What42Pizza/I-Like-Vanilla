@@ -127,12 +127,13 @@ vec3 getFogColor(vec3 viewPos) {
 	#elif defined END
 		
 		#if CUSTOM_END_SKYBOX == 0
-			vec3 worldDir = mat3(gbufferModelViewInverse) * normalize(viewPos);
+			vec3 worldDir = mat3(gbufferModelViewInverse) * normalize(viewPos) * 70.0 + cameraPosition / 16.0 + frameTimeCounter / 4.0;
 			float brightness = 0.0;
-			brightness += valueNoise(worldDir * 70.0 * 0.125) * 0.5;
-			brightness += valueNoise(worldDir * 70.0 * 0.25 ) * 0.25;
-			//brightness += valueNoise(worldDir * 70.0 * 0.5  ) * 0.125;
-			//brightness += valueNoise(worldDir * 70.0 * 1.0  ) * 0.0625;
+			brightness += valueNoise(worldDir * 0.125) * 0.5;
+			brightness += valueNoise(worldDir * 0.25 ) * 0.25;
+			brightness *= (0.5 + 0.25 + 0.125 + 0.0625) / (0.5 + 0.25); // normalize brightness to be the same as getSkyColor
+			//brightness += valueNoise(worldDir * 0.5  ) * 0.125;
+			//brightness += valueNoise(worldDir * 1.0  ) * 0.0625;
 			fogColorOut = mix(END_SKY_COLOR * 0.5, END_STATIC_COLOR, brightness * 0.5);
 		#elif CUSTOM_END_SKYBOX == 1
 			fogColorOut = vec3(0.0);

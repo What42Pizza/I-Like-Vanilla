@@ -563,7 +563,7 @@ emission: vec3(0.5, 0.3, 0.0)
 block end_rod, end_crystal:
 weight: 1
 voxelize: true
-emission: vec3(0.9, 0.75, 1.0)
+emission: vec3(0.95, 0.75, 1.0)
 
 
 
