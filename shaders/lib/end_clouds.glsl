@@ -2,6 +2,7 @@
 
 #if END_CLOUDS_TYPE == 1
 	float sampleEndCloud(vec3 pos) {
+		pos.y -= 192.0; // this is for the abs(pos.y) below
 		pos /= END_CLOUDS_SCALE;
 		float cloudSample = 0.0;
 		cloudSample += valueNoise(vec3(pos.xz, frameTimeCounter * 0.125 * 0.125 ) * 0.25) * 1.0;
@@ -10,7 +11,7 @@
 		cloudSample = (cloudSample - (1.0 - END_CLOUDS_COVERAGE * 0.75)) / (END_CLOUDS_COVERAGE * 0.75);
 		cloudSample = 1.0 - (1.0 - cloudSample) * (1.0 - cloudSample);
 		const float heightScale = 64.0;
-		cloudSample *= heightScale / (heightScale + abs(pos.y - 55.0));
+		cloudSample *= heightScale / (heightScale + abs(pos.y));
 		return clamp(cloudSample, 0.0, 1.0);
 	}
 #elif END_CLOUDS_TYPE == 2
@@ -41,7 +42,7 @@ vec2 computeEndClouds(vec3 playerPos) {
 		
 		float len = length(playerPos);
 		playerPos /= len;
-		len = min(len, 256);
+		len = min(len, 256.0);
 		playerPos *= len;
 		
 		vec3 pos = cameraPosition + playerPos; // start at the block and move towards the camera

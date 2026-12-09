@@ -2019,6 +2019,8 @@ option.END_FOG_GREEN=End Fog Green
 
 option.END_FOG_BLUE=End Fog Blue
 
+option.END_FOG_BRIGHTNESS=End Fog Brightness
+
 
 
 
@@ -2108,6 +2110,15 @@ option.NETHER_FOG_DENSITY.comment=Atmospheric fog density for the nether
 
 option.END_FOG_DENSITY=End Fog Density
 option.END_FOG_DENSITY.comment=Atmospheric fog density for the end
+
+option.OVERWORLD_MAX_ATMOSPHERIC_FOG=Max Atmospheric Fog (Overworld)
+option.OVERWORLD_MAX_ATMOSPHERIC_FOG.comment=Sets the maximum strength for atmospheric fog in the overworld
+
+option.NETHER_MAX_ATMOSPHERIC_FOG=Max Atmospheric Fog (Nether)
+option.NETHER_MAX_ATMOSPHERIC_FOG.comment=Sets the maximum strength for atmospheric fog in the nether
+
+option.END_MAX_ATMOSPHERIC_FOG=Max Atmospheric Fog (End)
+option.END_MAX_ATMOSPHERIC_FOG.comment=Sets the maximum strength for atmospheric fog in the end
 
 option.USE_VANILLA_FOG_COLOR=Use Vanilla Fog Color
 option.USE_VANILLA_FOG_COLOR.comment=Replaced the shader's sky/fog horizon color with the vanilla sky/fog horizon color

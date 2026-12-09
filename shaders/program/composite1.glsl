@@ -135,7 +135,6 @@ void main() {
 	float fogDist = length(playerPos);
 	fogDist *= 1.0 + distMult * distMultMult;
 	
-	float fogDarken = fogDarken;
 	vec3 atmoFogColor = getFogColor(viewPos);
 	atmoFogColor *= 1.0 - blindness;
 	atmoFogColor *= 1.0 - darknessFactor;
@@ -148,8 +147,12 @@ void main() {
 	fogDist = mix(fogDist, 0.0, fogAmount);
 	fogDist = smoothMax(fogDist + extraFogDist, 0.0, 0.2);
 	float atmoFogAmount = 1.0 - exp(-fogDensity * fogDist);
-	#ifndef NETHER
-		atmoFogAmount *= 1.0 - 0.25 * float(isEyeInWater == 0) * (1.0 - blindness) * (1.0 - darknessFactor);
+	#ifdef OVERWORLD
+		atmoFogAmount *= 1.0 - (1.0 - OVERWORLD_MAX_ATMOSPHERIC_FOG) * float(isEyeInWater == 0) * (1.0 - blindness) * (1.0 - darknessFactor);
+	#elif defined NETHER
+		atmoFogAmount *= 1.0 - (1.0 - NETHER_MAX_ATMOSPHERIC_FOG) * float(isEyeInWater == 0) * (1.0 - blindness) * (1.0 - darknessFactor);
+	#elif defined END
+		atmoFogAmount *= 1.0 - (1.0 - END_MAX_ATMOSPHERIC_FOG) * float(isEyeInWater == 0) * (1.0 - blindness) * (1.0 - darknessFactor);
 	#endif
 	color *= 1.0 - min(atmoFogAmount * fogDarken, 1.0);
 	color += atmoFogColor * atmoFogAmount;
