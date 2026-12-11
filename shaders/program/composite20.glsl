@@ -216,7 +216,7 @@ void main() {
 		vec3 screenAverage = texture2DLod(MAIN_TEXTURE, vec2(0.0), 10000.0).rgb * 2.0;
 		float screenBrightness = getLum(screenAverage);
 		float prevBrightness = texelFetch(PREV_DEPTH_TEXTURE, ivec2(0), 0).r;
-		autoExposureBrightness = mix(prevBrightness, screenBrightness, 1.0 - pow(1.0 - 0.6, frameTime));
+		autoExposureBrightness = mix(prevBrightness, screenBrightness, 1.0 - pow(1.0 - 0.65, frameTime));
 		autoExposureMult = 0.75 / mix(1.0, autoExposureBrightness, AUTO_EXPOSURE_STRENGTH);
 	#endif
 	

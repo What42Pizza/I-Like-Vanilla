@@ -123,6 +123,15 @@ vec3 getSkyColor(vec3 viewDir, const bool includeLightning) {
 			skyColorOut *= 0.9;
 		#endif
 		
+		#if OVERWORLD_SUN_MOON_TYPE == 2
+			float sunDist = distance(viewDir, sunPosition * 0.01);
+			float sunAmount = mix(percentThrough(1.0 - sunDist * 16.0 / CIRCULAR_SUN_SIZE, -0.03, 0.03), max(1.0 - sunDist * 16.0 / CIRCULAR_SUN_SPREAD_SIZE, 0.0), CIRCULAR_SUN_SPREAD_STRENGTH);
+			skyColorOut = mix(skyColorOut, CIRCULAR_SUN_COLOR, sunAmount);
+			float moonDist = distance(viewDir, moonPosition * 0.01);
+			float moonAmount = mix(percentThrough(1.0 - moonDist * 16.0 / CIRCULAR_MOON_SIZE, -0.03, 0.03), max(1.0 - moonDist * 16.0 / CIRCULAR_MOON_SPREAD_SIZE, 0.0), CIRCULAR_MOON_SPREAD_STRENGTH);
+			skyColorOut = mix(skyColorOut, CIRCULAR_MOON_COLOR, moonAmount);
+		#endif
+		
 	#elif defined NETHER
 		
 		// important: this must stay the same as in /utils/getFogColor.glsl
@@ -143,6 +152,36 @@ vec3 getSkyColor(vec3 viewDir, const bool includeLightning) {
 			skyColorOut = mix(END_SKY_COLOR * 0.5, END_STATIC_COLOR, brightness * 0.5);
 		#elif CUSTOM_END_SKYBOX == 1
 			skyColorOut = vec3(0.0);
+		#endif
+		
+		#if END_SUN_ENABLED == 1
+			float sunDot = percentThrough(dot(viewDir, shadowLightPosition * 0.01), 0.0, 1.0 - END_SUN_SIZE * END_SUN_SIZE * 0.003);
+			sunDot *= sunDot; sunDot *= sunDot; sunDot *= sunDot;
+			#if END_SUN_SPREAD < 9
+				sunDot *= sunDot;
+			#endif
+			#if END_SUN_SPREAD < 8
+				sunDot *= sunDot;
+			#endif
+			#if END_SUN_SPREAD < 7
+				sunDot *= sunDot;
+			#endif
+			#if END_SUN_SPREAD < 6
+				sunDot *= sunDot;
+			#endif
+			#if END_SUN_SPREAD < 5
+				sunDot *= sunDot;
+			#endif
+			#if END_SUN_SPREAD < 4
+				sunDot *= sunDot;
+			#endif
+			#if END_SUN_SPREAD < 3
+				sunDot *= sunDot;
+			#endif
+			#if END_SUN_SPREAD < 2
+				sunDot *= sunDot;
+			#endif
+			skyColorOut = mix(skyColorOut, END_SUN_COLOR, sunDot);
 		#endif
 		
 	#endif

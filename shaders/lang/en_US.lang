@@ -1521,17 +1521,6 @@ screen.SKY_MENU=Sky
 option.HORIZON_FADE_STRENGTH=Horizon Fade Strength
 option.HORIZON_FADE_STRENGTH.comment=How quickly the sky should fade from its top color to its bottom color
 
-option.SUN_BRIGHTNESS=Sun Brightness
-
-option.SUN_OPACITY=Sun Opacity
-
-option.MOON_BRIGHTNESS=Moon Brightness
-
-option.MOON_OPACITY=Moon Opacity
-
-option.SUN_MOON_WEATHER_OPACITY_DECREASE=Sun/Moon Weather Opacity Decrease
-option.SUN_MOON_WEATHER_OPACITY_DECREASE.comment=How much to decrease the sun's/moon's opacity when raining/snowing
-
 option.STARS_BRIGHTNESS=Stars Brightness
 
 option.sunPathRotation=Sun Path Rotation
@@ -1993,6 +1982,78 @@ value.CUSTOM_END_SKYBOX.1=On
 
 option.END_SKYBOX_BRIGHTNESS=End Skybox Brightness
 option.END_SKYBOX_BRIGHTNESS.comment=Tweaks the brightness of sky objects when custom skies are enabled for the end
+
+
+
+
+
+screen.OVERWORLD_SUN_MOON_MENU=Overworld Sun/Moon
+
+option.VANILLA_SUN_BRIGHTNESS=Sun Brightness
+
+option.VANILLA_SUN_OPACITY=Sun Opacity
+
+option.VANILLA_MOON_BRIGHTNESS=Moon Brightness
+
+option.VANILLA_MOON_OPACITY=Moon Opacity
+
+option.SUN_MOON_WEATHER_OPACITY_DECREASE=Sun/Moon Weather Opacity Decrease
+option.SUN_MOON_WEATHER_OPACITY_DECREASE.comment=How much to decrease the sun's/moon's opacity when raining/snowing
+
+option.OVERWORLD_SUN_MOON_TYPE=Overworld Sun/Moon Type
+option.OVERWORLD_SUN_MOON_TYPE.comment=Changes the sun and moon in the overworld to be either vanilla-style or realistic (circular and procedural)
+value.OVERWORLD_SUN_MOON_TYPE.1=Vanilla
+value.OVERWORLD_SUN_MOON_TYPE.2=Realistic (Circular)
+
+option.CIRCULAR_SUN_SIZE=Circular Sun Size
+
+option.CIRCULAR_SUN_SPREAD_SIZE=Circular Sun Spread Size
+
+option.CIRCULAR_SUN_SPREAD_STRENGTH=Circular Sun Spread Strength
+
+option.CIRCULAR_MOON_SIZE=Circular Moon Size
+
+option.CIRCULAR_MOON_SPREAD_SIZE=Circular Moon Spread Size
+
+option.CIRCULAR_MOON_SPREAD_STRENGTH=Circular Moon Spread Strength
+
+option.CIRCULAR_SUN_RED=Circular Sun Red
+
+option.CIRCULAR_SUN_GREEN=Circular Sun Green
+
+option.CIRCULAR_SUN_BLUE=Circular Sun Blue
+
+option.CIRCULAR_SUN_BRIGHTNESS=Circular Sun Brightness
+
+option.CIRCULAR_MOON_RED=Circular Moon Red
+
+option.CIRCULAR_MOON_GREEN=Circular Moon Green
+
+option.CIRCULAR_MOON_BLUE=Circular Moon Blue
+
+option.CIRCULAR_MOON_BRIGHTNESS=Circular Moon Brightness
+
+
+
+
+
+screen.END_SUN_MENU=End Sun
+
+option.END_SUN_ENABLED=End Sun Enabled
+value.END_SUN_ENABLED.0=Off
+value.END_SUN_ENABLED.1=On
+
+option.END_SUN_SIZE=End Sun Size
+
+option.END_SUN_SPREAD=End Sun Spread
+
+option.END_SUN_RED=End Sun Red
+
+option.END_SUN_GREEN=End Sun Green
+
+option.END_SUN_BLUE=End Sun Blue
+
+option.END_SUN_BRIGHTNESS=End Sun Brightness
 
 
 

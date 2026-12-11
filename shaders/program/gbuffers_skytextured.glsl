@@ -17,13 +17,13 @@ void main() {
 		// increase opacity (the color is literally just added to the buffer, not mixed, so you have to increase the brightness for "more opacity")
 		color.rgb = 1.0 - color.rgb;
 		if (sunPosition.z < 0.0) {
-			color.rgb = pow(color.rgb, vec3((SUN_OPACITY - 1.0) * 0.5 + 1.0));
+			color.rgb = pow(color.rgb, vec3((VANILLA_SUN_OPACITY - 1.0) * 0.5 + 1.0));
 		} else {
-			color.rgb = pow(color.rgb, vec3((MOON_OPACITY - 1.0) * 0.5 + 1.0));
+			color.rgb = pow(color.rgb, vec3((VANILLA_MOON_OPACITY - 1.0) * 0.5 + 1.0));
 		}
 		color.rgb = 1.0 - color.rgb;
 		
-		color.rgb *= (sunPosition.z < 0.0 ? SUN_BRIGHTNESS : MOON_BRIGHTNESS) * 1.5;
+		color.rgb *= (sunPosition.z < 0.0 ? VANILLA_SUN_BRIGHTNESS : VANILLA_MOON_BRIGHTNESS) * 1.5;
 		color.rgb *= 1.0 - SUN_MOON_WEATHER_OPACITY_DECREASE * rainStrength;
 		
 	#endif

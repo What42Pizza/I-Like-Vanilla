@@ -5,6 +5,7 @@
     - Instead, there will be three separate versions of the shader distributed (similar to before with the OptiFine versions)
   - Changed sunrays and volumetric clouds to render at half resolution (and increased default quality settings)
   - Improved nether clouds
+  - Added circular sun and moon options
   - Removed unused settings and added many other misc settings
   - Many other minor tweaks
   - Passed 4 million downloads!
