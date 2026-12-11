@@ -130,6 +130,9 @@ vec3 getSkyColor(vec3 viewDir, const bool includeLightning) {
 			float moonDist = distance(viewDir, moonPosition * 0.01);
 			float moonAmount = mix(percentThrough(1.0 - moonDist * 16.0 / CIRCULAR_MOON_SIZE, -0.03, 0.03), max(1.0 - moonDist * 16.0 / CIRCULAR_MOON_SPREAD_SIZE, 0.0), CIRCULAR_MOON_SPREAD_STRENGTH);
 			skyColorOut = mix(skyColorOut, CIRCULAR_MOON_COLOR, moonAmount);
+			ivec2 noisePos = ivec2(gl_FragCoord.xy) + ivec2(frameCounter * 31, frameCounter * 34);
+			float noise = texelFetch(noisetex, noisePos & 127, 0).b;
+			skyColorOut += noise / 127.0;
 		#endif
 		
 	#elif defined NETHER

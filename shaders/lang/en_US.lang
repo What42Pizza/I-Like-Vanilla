@@ -1655,6 +1655,9 @@ option.CLOUD_DAY_GREEN.comment=Clouds green color during the day
 option.CLOUD_DAY_BLUE=Cloud Day Blue
 option.CLOUD_DAY_BLUE.comment=Clouds blue color during the day
 
+option.CLOUD_DAY_BRIGHTNESS=Cloud Day Brightness
+option.CLOUD_DAY_BRIGHTNESS.comment=Clouds brightness color during the day
+
 option.CLOUD_NIGHT_RED=Cloud Night Red
 option.CLOUD_NIGHT_RED.comment=Clouds red color during the night
 
@@ -1663,6 +1666,9 @@ option.CLOUD_NIGHT_GREEN.comment=Clouds green color during the night
 
 option.CLOUD_NIGHT_BLUE=Cloud Night Blue
 option.CLOUD_NIGHT_BLUE.comment=Clouds blue color during the night
+
+option.CLOUD_NIGHT_BRIGHTNESS=Cloud Night Brightness
+option.CLOUD_NIGHT_BRIGHTNESS.comment=Clouds brightness color during the night
 
 option.CLOUD_SUNRISE_RED=Cloud Sunrise Red
 option.CLOUD_SUNRISE_RED.comment=Clouds red color during sunrise
@@ -1673,6 +1679,9 @@ option.CLOUD_SUNRISE_GREEN.comment=Clouds green color during sunrise
 option.CLOUD_SUNRISE_BLUE=Cloud Sunrise Blue
 option.CLOUD_SUNRISE_BLUE.comment=Clouds blue color during sunrise
 
+option.CLOUD_SUNRISE_BRIGHTNESS=Cloud Sunrise Brightness
+option.CLOUD_SUNRISE_BRIGHTNESS.comment=Clouds brightness color during sunrise
+
 option.CLOUD_SUNSET_RED=Cloud Sunset Red
 option.CLOUD_SUNSET_RED.comment=Clouds red color during sunset
 
@@ -1681,6 +1690,9 @@ option.CLOUD_SUNSET_GREEN.comment=Clouds green color during sunset
 
 option.CLOUD_SUNSET_BLUE=Cloud Sunset Blue
 option.CLOUD_SUNSET_BLUE.comment=Clouds blue color during sunset
+
+option.CLOUD_SUNSET_BRIGHTNESS=Cloud Sunset Brightness
+option.CLOUD_SUNSET_BRIGHTNESS.comment=Clouds brightness color during sunset
 
 option.CLOUD_BOTTOM_TINT_RED=Cloud Bottom Tint Red
 option.CLOUD_BOTTOM_TINT_RED.comment=Controls the color of the bottom / sides of clouds
@@ -1691,6 +1703,9 @@ option.CLOUD_BOTTOM_TINT_GREEN.comment=Controls the color of the bottom / sides 
 option.CLOUD_BOTTOM_TINT_BLUE=Cloud Bottom Tint Blue
 option.CLOUD_BOTTOM_TINT_BLUE.comment=Controls the color of the bottom / sides of clouds
 
+option.CLOUD_BOTTOM_TINT_BRIGHTNESS=Cloud Bottom Tint Brightness
+option.CLOUD_BOTTOM_TINT_BRIGHTNESS.comment=Controls the color of the bottom / sides of clouds
+
 option.CLOUD_WEATHER_TINT_RED=Cloud Weather Tint Red
 option.CLOUD_WEATHER_TINT_RED.comment=Controls the color of clouds during rain
 
@@ -1699,6 +1714,9 @@ option.CLOUD_WEATHER_TINT_GREEN.comment=Controls the color of clouds during rain
 
 option.CLOUD_WEATHER_TINT_BLUE=Cloud Weather Tint Blue
 option.CLOUD_WEATHER_TINT_BLUE.comment=Controls the color of clouds during rain
+
+option.CLOUD_WEATHER_TINT_BRIGHTNESS=Cloud Weather Tint Brightness
+option.CLOUD_WEATHER_TINT_BRIGHTNESS.comment=Controls the color of clouds during rain
 
 
 

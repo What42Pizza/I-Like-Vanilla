@@ -9,7 +9,7 @@ vec3 getCloudColor(float brightness) {
 		cloudColor *= 0.9;
 	#endif
 	float ambientBrightness = dayPercent * (1.0 - 0.25 * rainStrength);
-	cloudColor *= mix(CLOUD_BOTTOM_TINT * (0.1 + 0.9 * dayPercent - 0.25 * rainStrength), vec3(1.0), brightness);
+	cloudColor *= mix(CLOUD_BOTTOM_TINT * (0.66 + 0.33 * dayPercent - 0.25 * rainStrength), vec3(1.0), brightness);
 	cloudColor = mix(cloudColor, vec3(0.1 + 0.5 * dayPercent), inPaleGarden * 0.5);
 	cloudColor *= mix(vec3(1.0), CLOUD_WEATHER_TINT, rainStrength);
 	return cloudColor;

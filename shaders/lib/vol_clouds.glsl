@@ -71,9 +71,10 @@ vec2 computeClouds(vec3 playerPos) {
 	float densityMult = length(stepVec) * -0.25;
 	pos = endPos;
 	
-	float dither = bayer64(gl_FragCoord.xy);
-	dither = fract(dither + 1.61803398875 * mod(float(frameCounter), 3600.0));
-	pos += stepVec * (dither - 0.5);
+	//float dither = bayer64(gl_FragCoord.xy);
+	//dither = fract(dither + 1.61803398875 * mod(float(frameCounter), 3600.0));
+	float noise = texelFetch(noisetex, (texelcoord + ivec2(frameCounter * 31, frameCounter * 34)) & 127, 0).b;
+	pos += stepVec * (noise - 0.5);
 	
 	#if CLOUDS_TYPE == 3
 		densityMult *= VOL_VANILLA_CLOUDS_DENSITY;
